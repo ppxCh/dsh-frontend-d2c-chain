@@ -53,6 +53,12 @@
           - '-y'
           - 'chrome-devtools-mcp@1.9.0'
           - '--no-usage-statistics'
+          # 隔离配置 + 无头：不复用你日常 Chrome 的登录态和 cookie。
+          # ②④⑤ 阶段要读内网原型/PRD/禅道时，如果目标站点需要登录，
+          # 改成去掉这两行（可见窗口 + 复用默认配置），由你自己在弹出的
+          # 浏览器里登录一次；不要为省事把账号密码写进插件。
+          - '--isolated'
+          - '--headless=true'
           - '--no-performance-crux'
         # 关键：npx 解析 bin 依赖当前工作目录。在 DSH 源码仓库里启动时，
         # 它会在本地依赖树里匹配到同名包却找不到 bin，直接 exit 127。
