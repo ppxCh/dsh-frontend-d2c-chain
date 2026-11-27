@@ -72,6 +72,7 @@ The browser tools launch headless Chrome through `chrome-devtools-mcp`.
 
 - Install Google Chrome
 - The first run downloads `chrome-devtools-mcp@1.9.0`, so npm must be reachable (`registry.npmmirror.com` is fine in China)
+- It starts with `--headless=true --isolated`: headless, using a separate throwaway profile, so **it does not reuse your everyday Chrome session or cookies**
 - In a **restricted container** (Docker, CI) Chrome's own sandbox may fail to initialize. In that case add `- '--chromeArg=--no-sandbox'` to the end of the `args` list on the `chrome-devtools-mcp` row of the installed `cordis.patch.yml`. It is not on by default, because disabling the sandbox widens what the browser process may do.
 
 **What if the intranet systems need a login**
