@@ -74,6 +74,15 @@ The browser tools launch headless Chrome through `chrome-devtools-mcp`.
 - The first run downloads `chrome-devtools-mcp@1.9.0`, so npm must be reachable (`registry.npmmirror.com` is fine in China)
 - In a **restricted container** (Docker, CI) Chrome's own sandbox may fail to initialize. In that case add `- '--chromeArg=--no-sandbox'` to the end of the `args` list on the `chrome-devtools-mcp` row of the installed `cordis.patch.yml`. It is not on by default, because disabling the sandbox widens what the browser process may do.
 
+**What if the intranet systems need a login**
+
+If the prototypes, PRDs or ZenTao you point stages 2, 4 and 5 at require authentication, the isolated browser starts logged out and will show you a login page. Two ways to handle it:
+
+1. Remove the `--isolated` and `--headless=true` lines and restart DSH — a visible window opens with your default profile, and you log in once yourself (recommended: your credentials never pass through the plugin).
+2. Publish the target system behind a share link or a read-only token that needs no login.
+
+Do not put credentials into the plugin's `args` or environment variables.
+
 ### 3. A frontend project that matches the baseline
 
 The rules assume:
