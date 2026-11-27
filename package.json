@@ -1,0 +1,37 @@
+{
+  "name": "dsh-frontend-d2c-chain",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Frontend delivery chain for DeepSeek Harness: MasterGo design to Vue 3, interactions, Swagger APIs, self-test, and ZenTao bug fixes.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mastergo",
+    "d2c",
+    "design-to-code",
+    "vue3",
+    "skill"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "assets",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md"
+  ],
+  "engines": {
+    "dsh": "^0.2.3-alpha.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "前端交付链",
+    "description": "把 MasterGo 设计稿交付成 Vue3 页面：通过内置 MasterGo MCP 读取设计稿结构化 DSL，用 Element Plus 或 Vant 还原页面，按原型 + PRD 补交互，按 Swagger 接接口，用 Chrome DevTools 自测，按禅道修 bug。完整五段规范见 frontend-d2c-chain 技能；单段执行用 /d2c、/d2c-interact、/d2c-api、/d2c-test、/d2c-bug，按 ①②③④ 顺序走完整流程用 /d2c-flow。使用前需要 MasterGo 客户端已启动并开着本地桥接（默认 127.0.0.1:30678），工具以 mcp__mastergo__* 形式出现。关闭本插件会一并移除技能、命令与该 MCP 服务。"
+  }
+}

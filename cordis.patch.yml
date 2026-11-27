@@ -1,0 +1,69 @@
+# 前端交付链 bundle patch：技能 + 斜杠命令 + 两个本机 MCP 服务。
+#
+# 三行，各管一件事：
+#   1. frontend-d2c-chain —— 本包自身：注册 frontend-d2c-chain 技能与
+#      /d2c、/d2c-interact、/d2c-api、/d2c-test、/d2c-bug、/d2c-flow 命令。
+#   2. mastergo-mcp —— mcp-client 实例，接本机 MasterGo 客户端桥接
+#      （mgmcp，默认 127.0.0.1:30678），工具挂成 mcp__mastergo__*；
+#      其中 get_frontend_code 是①转码阶段唯一允许的结构化数据来源。
+#   3. chrome-devtools-mcp —— mcp-client 实例，②④⑤ 阶段读原型/PRD、
+#      自测页面、操作禅道用（29 个工具）。
+#
+# 桥接地址变了就改第 2 行 args 里的 --url；MasterGo 客户端没开时那一行只会
+# 连接失败，failOnStartupError: false 保证其余插件不受影响。
+
+- insert:
+    - id: frontend-d2c-chain
+      name: 'dsh-frontend-d2c-chain'
+
+    - id: mastergo-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: mastergo
+        command: npx
+        args:
+          - '-y'
+          - '@mastergo/vibe-mcp@1.0.33'
+          # 端口随本机 MasterGo 客户端桥接走，不同机器可能不同；
+          # 需要改时设环境变量 DSH_MASTERGO_MCP_URL 再启动 dsh，不必改本文件。
+          - !!js "'--url=' + (process.env.DSH_MASTERGO_MCP_URL ?? 'http://127.0.0.1:30678')"
+        # 关键：npx 解析 bin 依赖当前工作目录。在 DSH 源码仓库里启动时，
+        # 它会在本地依赖树里匹配到同名包却找不到 bin，直接 exit 127。
+        # 两行都固定到 DSH home，既躲开本地工作区，也保证目录一定存在。
+        cwd: !!js dshHomePath()
+        env:
+          npm_config_cache: !!js dshHomePath('cache', 'npm')
+          npm_config_update_notifier: 'false'
+        # 首次运行要下载 @mastergo/vibe-mcp，给足启动预算。
+        startupTimeoutMs: 120000
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          maxAttempts: 3
+
+    - id: chrome-devtools-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: chrome-devtools
+        command: npx
+        args:
+          - '-y'
+          - 'chrome-devtools-mcp@1.9.0'
+          - '--no-usage-statistics'
+          - '--no-performance-crux'
+        # 关键：npx 解析 bin 依赖当前工作目录。在 DSH 源码仓库里启动时，
+        # 它会在本地依赖树里匹配到同名包却找不到 bin，直接 exit 127。
+        # 固定到 DSH home，既躲开本地工作区，也保证目录一定存在。
+        cwd: !!js dshHomePath()
+        env:
+          npm_config_cache: !!js dshHomePath('cache', 'npm')
+          npm_config_update_notifier: 'false'
+        startupTimeoutMs: 180000
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          maxAttempts: 3

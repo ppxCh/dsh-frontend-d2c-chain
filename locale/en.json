@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Frontend delivery chain",
+    "description": "Turns a MasterGo design into a delivered Vue 3 page: reads the design's structured DSL through the bundled MasterGo MCP server, builds the page with Element Plus or Vant, wires up prototype and PRD interactions, connects Swagger APIs, self-tests the running page with Chrome DevTools, and fixes ZenTao bugs. Use the frontend-d2c-chain skill for the full five-stage rules, or run /d2c, /d2c-interact, /d2c-api, /d2c-test, /d2c-bug for one stage, and /d2c-flow to walk stages 1 to 4 in order. Requires the MasterGo desktop client running with its local bridge (default 127.0.0.1:30678); the MCP tools appear as mcp__mastergo__*. Turning the bundle off removes the skill, its commands, and the MCP server."
+  }
+}
