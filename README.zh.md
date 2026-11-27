@@ -72,7 +72,17 @@ export DSH_MASTERGO_MCP_URL=http://127.0.0.1:你的端口
 
 - 装 Google Chrome
 - 首次运行会下载 `chrome-devtools-mcp@1.9.0`，需要能访问 npm（国内走 `registry.npmmirror.com` 即可）
+- 默认以 `--headless=true --isolated` 启动：无头、用独立的临时配置目录，**不复用你日常 Chrome 的登录态和 cookie**
 - 在**受限容器**里（Docker、CI 等）Chrome 自带沙箱可能初始化失败。这时手动给它加参数：编辑已装插件的 `cordis.patch.yml`，在 `chrome-devtools-mcp` 那行的 `args` 末尾加 `- '--chromeArg=--no-sandbox'`。默认不加，因为关沙箱等于放宽浏览器进程权限。
+
+**内网系统需要登录怎么办**
+
+②④⑤ 阶段要读的原型、PRD、禅道如果要求登录，隔离模式下的浏览器是未登录状态，会读到登录页。两种处理：
+
+1. 去掉 `--isolated` 和 `--headless=true` 两行，重启 DSH —— 会弹出可见窗口并复用默认配置，你自己在里面登录一次（推荐，账号密码不经过插件）
+2. 把目标系统做成免登录的分享链接或只读令牌
+
+不要把账号密码写进插件的 `args` 或环境变量。
 
 ### 3. 前端项目本身
 
